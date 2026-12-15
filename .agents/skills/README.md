@@ -1,42 +1,65 @@
 # Skills Folder
 
-Skill definitions (one folder per skill, each containing a `SKILL.md`) live under `.agents/skills/` inside the project they belong to.
+Skill definitions (one folder per skill, each containing a `SKILL.md`) live under `.agents/skills/`.
 
 **Personal workspace**: `.agents/skills/<skill-name>/SKILL.md`
 
 Do not create skill folders under `.opencode/` or `.github/`. The `.agents/skills/` path is the canonical location.
+
+## Task workflow
+
+The development workflow is a four-phase loop backed by one of two task boards:
+
+```
+create-task -> refine-task -> execute-task -> validate-task
+                                      ^            |
+                                      |            | pass
+                                      +------------+----> commit
+                                        fail
+```
+
+- **Plane** — used by the roadmap repo. Tasks are Plane work items, and comments carry cross-agent memory.
+- **`TASKS.md`** — used by the portfolio and similar repos. Tasks are numbered Markdown blocks with `Scope`, `Acceptance criteria`, and `Execution notes`.
+
+Both formats share the same phase contract and the same description template. The backend mechanics live in [`create-task/references/board-formats.md`](create-task/references/board-formats.md); load it once at the start of any phase.
+
+`validate-task` is the gate: it closes the task and hands off to `commit` only when every acceptance criterion and required check passes. A failure returns the task to `execute-task` with a `Pending validation` list.
 
 ## Skills inventory
 
 | Skill | What it does | Triggers |
 | --- | --- | --- |
 | `apply-github-ruleset` | Apply GitHub ruleset + CODEOWNERS to a target repo | "onboard a repo", "refresh rules" |
+| `building-components` | Accessible UI component methodology and design-token guidance | "build component", "design tokens" |
 | `commit` | Create commits with ≤30-char titles and single-line body paragraphs | "commit", "write a commit message" |
 | `create-pr` | Open a PR with structured description, file tree, and commit list | "open a PR", "create a pull request" |
-| `create-task` | Orchestrate a full implementation task end-to-end | "add a feature", "fix this bug", "refactor X" |
-| `cve-scan` | Run dependency, secret, and dangerous-pattern security checks | "run security audit", "CVE scan" |
+| `create-task` | Create a scoped task in Plane or `TASKS.md` | "create a task", "add to TASKS.md" |
+| `cve-scan` | Dependency, secret, dangerous-pattern, and task/proposal security checks | "run security audit", "CVE scan" |
+| `execute-task` | Implement a Plane or `TASKS.md` task and record execution notes | "execute the task", "implement the task" |
 | `fix-pr-review-comments` | Address per-commit PR review comments with fixup commits | "fix the review comments", "address PR feedback" |
-| `openspec-apply-change` | Implement tasks from an OpenSpec change | "start implementing", "work through tasks" |
-| `openspec-archive-change` | Archive a completed OpenSpec change | "archive this change", "finalize the change" |
-| `openspec-explore` | Thinking partner for exploring ideas and clarifying requirements | "think through this", "explore X" |
-| `openspec-propose` | Propose a new OpenSpec change with all artifacts | "propose a change", "I want to build X" |
-| `openspec-status` | Show structured OpenSpec change status table | "what changes are active", "openspec status" |
-| `openspec-vault-link` | Wire an OpenSpec change into the Obsidian vault | "link to vault", "wire the change" |
+| `make-interfaces-feel-better` | Review UI for polish: typography, surfaces, motion, icons | `/make-interfaces-feel-better` |
+| `ponytail` | Force the laziest solution that actually works | "ponytail", "be lazy", "simplest solution" |
 | `pr-review-comments` | Post per-commit PR review comments anchored to SHA | "review this PR commit-by-commit" |
+| `refine-task` | Re-check a task against current code and update its scope | "refine the task", "the task is stale" |
 | `research-spike` | Investigate a topic and produce a synthesis note | "investigate X", "research this topic" |
 | `skill-authoring` | Create or update a reusable SKILL.md | "create a skill", "author a new skill" |
 | `skill-retirement` | Deprecate, archive, or remove a skill | "retire this skill", "remove a skill" |
-| `skill-sessions` | Emit structured chat timelines and per-session reports | (loaded by create-task internally) |
+| `skill-sessions` | Emit structured chat timelines and per-session reports | (loaded by task skills internally) |
 | `skills-audit` | Audit all skills for spec compliance | "audit skills", "review the skills" |
 | `update-pr-description` | Regenerate an open PR body from current commits | "refresh PR description", "update the PR body" |
+| `validate-task` | Validate acceptance criteria and close or return a task | "validate the task", "confirm the task" |
 
 ## Folder structure
 
 ```
 .agents/skills/
-├── README.md                         ← this file
+├── README.md
 ├── apply-github-ruleset/
-│   └── SKILL.md                      ← flat
+│   └── SKILL.md
+├── building-components/
+│   ├── SKILL.md
+│   └── references/
+│       └── polish.mdx
 ├── commit/
 │   ├── SKILL.md
 │   ├── references/
@@ -49,14 +72,8 @@ Do not create skill folders under `.opencode/` or `.github/`. The `.agents/skill
 │       └── pr-style.md
 ├── create-task/
 │   ├── SKILL.md
-│   ├── assets/
-│   │   └── evals.json
-│   ├── references/
-│   │   ├── BLOCKER-CHECKLIST.md
-│   │   └── task-workflow.md
-│   └── scripts/
-│       ├── phase-status.mjs
-│       └── slug-check.mjs
+│   └── references/
+│       └── board-formats.md
 ├── cve-scan/
 │   ├── SKILL.md
 │   ├── assets/
@@ -69,28 +86,22 @@ Do not create skill folders under `.opencode/` or `.github/`. The `.agents/skill
 │       ├── scan-deps.mjs
 │       ├── scan-proposal.mjs
 │       └── scan-staged.mjs
+├── execute-task/
+│   └── SKILL.md
 ├── fix-pr-review-comments/
-│   └── SKILL.md                      ← flat
-├── openspec-apply-change/
-│   └── SKILL.md                      ← flat
-├── openspec-archive-change/
-│   └── SKILL.md                      ← flat
-├── openspec-explore/
-│   └── SKILL.md                      ← flat
-├── openspec-propose/
-│   └── SKILL.md                      ← flat
-├── openspec-status/
+│   └── SKILL.md
+├── make-interfaces-feel-better/
 │   ├── SKILL.md
-│   └── scripts/
-│       └── status.mjs
-├── openspec-vault-link/
-│   ├── SKILL.md
-│   └── references/
-│       └── obsidian.md
+│   └── assets/
+│       └── openai.yaml
+├── ponytail/
+│   └── SKILL.md
 ├── pr-review-comments/
-│   └── SKILL.md                      ← flat
+│   └── SKILL.md
+├── refine-task/
+│   └── SKILL.md
 ├── research-spike/
-│   └── SKILL.md                      ← flat
+│   └── SKILL.md
 ├── skill-authoring/
 │   ├── SKILL.md
 │   └── references/
@@ -98,7 +109,7 @@ Do not create skill folders under `.opencode/` or `.github/`. The `.agents/skill
 │       ├── skill-description-quality.md
 │       └── skill-format-spec.md
 ├── skill-retirement/
-│   └── SKILL.md                      ← flat
+│   └── SKILL.md
 ├── skill-sessions/
 │   ├── SKILL.md
 │   ├── assets/
@@ -112,13 +123,17 @@ Do not create skill folders under `.opencode/` or `.github/`. The `.agents/skill
 │       └── tests/
 │           ├── format-sessions.test.mjs
 │           └── render.test.mjs
-└── skills-audit/
-    ├── SKILL.md
-    ├── references/
-    │   └── audit-checklist.md
-    └── scripts/
-        ├── audit-all.mjs
-        └── validate-skill.mjs
+├── skills-audit/
+│   ├── SKILL.md
+│   ├── references/
+│   │   └── audit-checklist.md
+│   └── scripts/
+│       ├── audit-all.mjs
+│       └── validate-skill.mjs
+├── update-pr-description/
+│   └── SKILL.md
+└── validate-task/
+    └── SKILL.md
 ```
 
 ## Subfolder conventions
@@ -136,46 +151,48 @@ A skill SHOULD be flat when it fits entirely in `SKILL.md`. See `skill-authoring
 ## Skill interdependency graph
 
 ```
-create-task (orchestrator)
-  ├── openspec-apply-change   (mentions, phases)
-  ├── openspec-vault-link     (invokes by slash)
-  ├── skill-authoring         (mentions for skill-only work)
-  ├── cve-scan                (invokes by path)
-  ├── skill-sessions          (mentions)
-  └── customize-opencode      (loads — built-in)
+task workflow
+  create-task
+    └── refine-task
+          └── execute-task
+                └── validate-task
+                      ├── commit            (pass)
+                      └── execute-task      (fail)
 
-openspec-apply-change
-  └── openspec-vault-link     (invokes by slash)
+shared task-board adapter
+  create-task/references/board-formats.md
+    used by create-task, refine-task, execute-task, validate-task
 
-openspec-archive-change
-  └── openspec-vault-link     (invokes by slash)
+execute-task
+  ├── building-components   (loads, bounded)
+  ├── skill-authoring       (loads, bounded)
+  └── ponytail              (loads, bounded)
 
-pr-review-comments
-  ├── fix-pr-review-comments  (mentions)
-  └── cve-scan                (mentions)
-
-fix-pr-review-comments
-  └── pr-review-comments      (mentions)
+validate-task
+  └── commit                (invokes on pass)
 
 commit
-  └── cve-scan                (invokes by path)
+  └── cve-scan              (invokes by path)
+
+create-pr
+  └── commit                (mentions)
+
+pr-review-comments
+  ├── fix-pr-review-comments (mentions)
+  └── cve-scan               (mentions)
+
+fix-pr-review-comments
+  └── pr-review-comments     (mentions)
 
 skills-audit
-  └── skill-authoring         (mentions)
+  └── skill-authoring        (mentions)
 
 skill-retirement
-  ├── skill-authoring         (mentions)
+  ├── skill-authoring        (mentions)
   └── skills-audit           (mentions)
 
 research-spike
-  ├── skill-authoring         (references)
-  ├── openspec-explore        (references)
-  └── openspec-vault-link     (references)
-
-create-pr
-  └── commit                  (mentions)
-
-All other skills are self-contained (no inter-skill references).
+  └── skill-authoring        (references)
 ```
 
 Every skill documents its interdependencies in a `## Interdependencies` section in its `SKILL.md` body.
