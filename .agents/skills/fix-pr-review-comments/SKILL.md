@@ -1,6 +1,7 @@
 ---
 name: fix-pr-review-comments
-description: Use /fix-pr-review-comments to address inline PR review comments: group per commit, `git commit --fixup=<sha>`, reply, resolve, push. Triggered by "apply review comments" or "fix PR review".
+description: >-
+  Use /fix-pr-review-comments to address inline PR review comments: group per commit, `git commit --fixup=<sha>`, reply, resolve, push. Triggered by "apply review comments" or "fix PR review".
 license: MIT
 compatibility: Local machine skill — requires git, gh CLI authenticated against the target repo, and a per-commit review on the PR produced by the `pr-review-comments` skill.
 metadata:

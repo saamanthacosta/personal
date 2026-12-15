@@ -1,6 +1,7 @@
 ---
 name: execute-task
-description: Use /execute-task to implement a Plane or TASKS.md task: read its scope, edit the code, run the repo checks, and record execution notes. Triggered by "/execute-task <id>". Hands off to validate-task.
+description: >-
+  Use /execute-task to implement a Plane or TASKS.md task: read its scope, edit the code, run the repo checks, and record execution notes. Triggered by "/execute-task <id>". Hands off to validate-task.
 license: MIT
 compatibility: Requires git. The Plane backend requires the Plane MCP tools; the TASKS.md backend requires a TASKS.md file.
 metadata:

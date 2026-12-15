@@ -1,6 +1,7 @@
 ---
 name: building-components
-description: Use /building-components when building accessible UI components: design tokens, ARIA, polymorphism, npm publishing, registries. Triggered by "build component", "design tokens", or "shadcn".
+description: >-
+  Use /building-components when building accessible UI components: design tokens, ARIA, polymorphism, npm publishing, registries. Triggered by "build component", "design tokens", or "shadcn".
 license: MIT
 compatibility: Local machine skill — requires access to the component codebase.
 metadata:

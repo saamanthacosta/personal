@@ -1,6 +1,7 @@
 ---
 name: research-spike
-description: Use /research-spike to investigate a research question and produce a synthesis note + bibliography delta in the vault. Depth knob: "quick scan" or "deep read". Triggered by /research-spike.
+description: >-
+  Use /research-spike to investigate a research question and produce a synthesis note + bibliography delta in the vault. Depth knob: "quick scan" or "deep read". Triggered by /research-spike.
 license: MIT
 compatibility: Local machine skill — runs inside the user's Obsidian vault; uses the OpenCode web fetch tool only on explicit per-source opt-in.
 metadata:

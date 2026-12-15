@@ -1,6 +1,7 @@
 ---
 name: make-interfaces-feel-better
-description: Use /make-interfaces-feel-better to review UI for polish: typography, surfaces, animations, icons, motion restraint. Quick and full modes. Triggered by /make-interfaces-feel-better.
+description: >-
+  Use /make-interfaces-feel-better to review UI for polish: typography, surfaces, animations, icons, motion restraint. Quick and full modes. Triggered by /make-interfaces-feel-better.
 license: MIT
 compatibility: Model-only skill — operates on the current UI code.
 metadata:
