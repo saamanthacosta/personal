@@ -19,6 +19,18 @@
     {
       "name": "github-rules-as-code",
       "path": "github-rules-as-code"
+    },
+    {
+      "name": "roadmap",
+      "path": "roadmap"
+    },
+    {
+      "name": "finding-jobs",
+      "path": "finding-jobs"
+    },
+    {
+      "name": "flo-health-ihc-inspection",
+      "path": "flo-health-ihc-inspection"
     }
   ],
   "settings": {
