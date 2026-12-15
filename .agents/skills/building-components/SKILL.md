@@ -1,9 +1,24 @@
 ---
 name: building-components
-description: Guide for building modern, accessible, and composable UI components. Use when building new components, implementing accessibility, creating composable APIs, setting up design tokens, publishing to npm/registry, or writing component documentation.
+description: Use /building-components when building accessible UI components: design tokens, ARIA, polymorphism, npm publishing, registries. Triggered by "build component", "design tokens", or "shadcn".
+license: MIT
+compatibility: Local machine skill — requires access to the component codebase.
+metadata:
+  author: personal
+  version: "0.1"
 ---
 
 # Building Components
+
+You are a frontend engineering guide for building modern, accessible, and composable UI components. The body is a linkable index of methodology notes — load the relevant reference, apply the principle, ship the component.
+
+## 1. Workflow
+
+1. Identify what's being built and which reference applies (defined in the [References](#references) list).
+2. Read the referenced note(s) end-to-end before writing code.
+3. Apply the principle in the established styling system (Tailwind in a Tailwind project, plain CSS in a CSS project, etc.). Never introduce a second styling system.
+4. Run the polish checklist (`./references/polish.md`) before declaring the component done.
+5. Verify accessibility with the keyboard and a screen reader, not just visual inspection.
 
 ## When to use this skill
 
@@ -33,6 +48,18 @@ in context.
 When using `ponytail` mode for component work, do not let the lazy ladder
 trim polish — those principles are off-limits; reach for the existing
 design tokens instead.
+
+## Inputs
+
+- `component` (optional): the artifact to design (e.g. `Button`, `Combobox`). When omitted, the skill ships guidance for the active context.
+- `framework` (optional): the host framework (React, Vue, Svelte, etc.). Defaults to whatever the project uses.
+
+## Guardrails
+
+- Do not introduce a second styling system to apply a polish fix.
+- Do not let `ponytail-review`'s lazy ladder trim polish — those principles are off-limits; reach for the existing design tokens instead.
+- Accessible by default: ARIA, keyboard navigation, focus management are baseline, not optional.
+- Polish is a build gate, not a final-pass nice-to-have. Treat it as part of the work, not a follow-up.
 
 ## References
 

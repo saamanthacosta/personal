@@ -1,6 +1,6 @@
 ---
 name: pr-review-comments
-description: Review a Pull Request commit-by-commit and post inline PR review comments per commit, with one review per commit anchored to that commit's SHA. Use after a PR is opened in the personal workspace when the user asks for a per-commit review, a commit-by-commit review, or wants review comments grouped by commit rather than per file.
+description: Use /pr-review-comments to post inline PR review comments per commit, anchored to each commit's SHA. Triggered by "review PR", "commit-by-commit review", or /pr-review-comments.
 license: MIT
 compatibility: Local machine skill — requires git, gh CLI authenticated against the target repo, and the PR to already exist on origin.
 metadata:
@@ -23,6 +23,11 @@ Ground yourself in the project before doing anything:
 - Read the repo slug: `gh repo view --json nameWithOwner --jq .nameWithOwner`.
 
 Stop and report if the PR is missing, merged, or closed.
+
+## Inputs
+
+- `pr` (optional): the PR number or URL to review. Defaults to the PR for the current branch.
+- `severity-tags` (optional): the recognized severity tags. Defaults to `// nit:`, `// suggestion:`, `// issue:`, `// security:`.
 
 ## 2. List the commits in the PR
 

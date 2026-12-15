@@ -1,6 +1,6 @@
 ---
 name: update-pr-description
-description: Regenerate an open Pull Request's body (title left untouched) from the branch's current commit range against the default branch, using the same template that `create-pr` produces, and apply it via `gh pr edit --body` only after a mandatory preview and explicit user approval. Use when the user asks to refresh, update, regenerate, sync, or fix a PR description whose commits, file tree, or diff stats no longer match the body, and explicitly NOT when the user asks to close and reopen the PR, modify the PR title, rewrite commit history, or run a code review.
+description: Use /update-pr-description to regenerate an open PR's body (title untouched) from the current commit range. Triggered by "update PR description", "refresh PR", or /update-pr-description.
 license: MIT
 compatibility: Local machine skill — requires git, the gh CLI authenticated against the target repo, and an OPEN PR on the current branch.
 metadata:
@@ -24,6 +24,12 @@ Ground yourself before touching anything:
 - Read the repo slug: `gh repo view --json nameWithOwner --jq .nameWithOwner`.
 
 Stop and report if the PR's `state` is anything other than `OPEN`. The skill only operates on open PRs.
+
+## Inputs
+
+- `pr` (optional): the PR number or URL. Defaults to the PR for the current branch.
+- `title` (optional): a new title to apply via `--title`. When omitted, the existing title is left untouched.
+- `preview` (optional): when `false`, skip the preview-and-approval gate. Defaults to `true`; the preview is mandatory.
 
 ## 2. Inspect the working tree
 

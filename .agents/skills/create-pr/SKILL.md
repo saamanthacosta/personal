@@ -22,6 +22,14 @@ Before doing anything, ground yourself in the project:
 - Identify the current GitHub user (this is the assignee): `gh api user --jq .login`.
 - Read the repo slug: `gh repo view --json nameWithOwner --jq .nameWithOwner`.
 
+## Inputs
+
+- `base` (optional): the target branch. Defaults to the repo's default branch.
+- `head` (optional): the source branch. Defaults to the current branch.
+- `title` (optional): the PR title. Defaults to the branch's main change in one line.
+- `body` (optional): the PR description. When omitted, build it from the section structure in step 5.
+- `assignee` (optional): the GitHub handle. Defaults to the current user.
+
 ## 2. Check readiness
 
 Stop and ask the user before opening the PR if any of these are true:

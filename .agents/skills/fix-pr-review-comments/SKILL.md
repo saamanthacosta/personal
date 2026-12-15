@@ -1,6 +1,6 @@
 ---
 name: fix-pr-review-comments
-description: Address inline PR review comments produced by the `pr-review-comments` skill by grouping them per commit, producing `git commit --fixup=<sha>` commits, replying with the fixup commit link, resolving the addressed thread, and pushing the branch with explicit confirmation. Use after a per-commit review has been posted and the user asks to apply, address, or fix the review comments.
+description: Use /fix-pr-review-comments to address inline PR review comments: group per commit, `git commit --fixup=<sha>`, reply, resolve, push. Triggered by "apply review comments" or "fix PR review".
 license: MIT
 compatibility: Local machine skill — requires git, gh CLI authenticated against the target repo, and a per-commit review on the PR produced by the `pr-review-comments` skill.
 metadata:
@@ -29,6 +29,12 @@ Ground yourself before touching the worktree:
 - List the commits under review: `git log --reverse --pretty=format:'%H %h %s' "$MERGE_BASE..HEAD"`.
 
 Stop and report if the working tree has uncommitted changes — the skill will refuse to mix fixup commits with dirty state.
+
+## Inputs
+
+- `pr` (required): the PR number or URL to address. Defaults to the PR for the current branch.
+- `tags` (optional): the recognized comment tags. Defaults to `// security:`, `// issue:`, `// suggestion:`, `// nit:`.
+- `autosquash` (optional): whether to leave the autosquash for the user (`true`, default) or run it (`false`). The skill never autosquashes — `--force-with-lease` is the user's call.
 
 ## 2. Fetch and group review comments
 
@@ -294,7 +300,7 @@ Skipped reasons should be one of: `nit: out of diff scope`, `suggestion: ambiguo
 
 ## 10. Anti-patterns
 
-- Running `git rebase --autosquash` inside this skill. The create-task and git-github-expert contracts require explicit user approval for history rewrites on PR branches.
+- Running `git rebase --autosquash` inside this skill. The commit and git-github-expert contracts require explicit user approval for history rewrites on PR branches.
 - Force-pushing inside this skill. The push in step 6 is a regular push; force-push is reserved for the user's autosquash step.
 - Pushing without an explicit user confirmation. The push plan must be printed and the user must approve before `git push` runs.
 - Mixing multiple commits' fixes into a single fixup commit. Each fixup must target exactly one original `<sha>`.

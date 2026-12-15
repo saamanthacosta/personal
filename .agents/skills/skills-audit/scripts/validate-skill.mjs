@@ -99,9 +99,19 @@ function warn(area, msg) {
 // Area 4 — Body completeness
 {
   const raw = readFileSync(skillFile, 'utf-8');
-  const body = raw.replace(/^---[\s\S]*?---\n/, '');
-  const hasWorkflow = /#{1,3}\s+(Workflow|Phases|Steps|Procedure)/i.test(body) || /^\d+\.\s+\w/i.test(body);
-  const hasGuardrails = /#{1,3}\s+(Guardrails|Anti-patterns|Rules)/i.test(body);
+  const body = raw.replace(/^---[\s\S]*?---\n/, '').replace(/^\s+/, '');
+  const hasH1 = /^# [^\n]+/m.test(body);
+  const bodyAfterH1 = body.replace(/^#[^\n]*\n+/, '');
+  const firstParagraph = bodyAfterH1.trim().split(/\n{2,}/)[0] || '';
+  const hasRoleSentence = firstParagraph.length > 0 && !firstParagraph.startsWith('#');
+  const hasNumberedPhases = /^## \d+\.\s/m.test(body);
+  const hasWorkflowHeading = /#{1,3}\s+(?:\d+\.\s+)?(Workflow|Phases|Steps|Procedure|Tiers?)\b/i.test(body);
+  const hasWorkflow = hasNumberedPhases || hasWorkflowHeading;
+  const hasInputs = /^##\s+(?:\d+\.\s+)?Inputs\b/im.test(body);
+  const hasGuardrails = /#{1,3}\s+(?:\d+\.\s+)?(Guardrails|Anti-patterns|Rules)\b/i.test(body);
+  if (!hasH1) warn('BODY', 'No H1 title (`# <Title>`) — workspace convention requires one');
+  if (!hasRoleSentence) warn('BODY', 'No role/identity sentence after the H1');
+  if (!hasNumberedPhases && !hasWorkflowHeading) warn('BODY', 'No numbered phases (`## 1.`, `## 2.`, ...) or `## Procedure`/`## Steps` style — workspace convention');
   if (!hasWorkflow) warn('BODY', 'No workflow section detected');
   if (!hasGuardrails) warn('BODY', 'No guardrails section detected');
 }

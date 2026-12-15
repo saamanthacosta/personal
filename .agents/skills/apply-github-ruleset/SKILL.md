@@ -1,6 +1,11 @@
 ---
 name: apply-github-ruleset
-description: Apply the GitHub ruleset + CODEOWNERS defined in the github-rules-as-code runner to a target repo. Use when the user wants to onboard a new repo to the personal ruleset, or refresh existing rules/CODEOWNERS against the manifest.
+description: Use /apply-github-ruleset to onboard a target repo to the personal GitHub ruleset + CODEOWNERS via the github-rules-as-code runner. Triggered by "onboard repo", "refresh ruleset", or "apply ruleset".
+license: MIT
+compatibility: Local machine skill — requires the github-rules-as-code runner and `gh` authenticated against the target repo.
+metadata:
+  author: personal
+  version: "0.1"
 ---
 
 # apply-github-ruleset
@@ -45,7 +50,7 @@ The runner is a sub-project at `Personal/github-rules-as-code/`. It is a separat
 2. Run `npm run apply -- --prune --repo <owner>/<repo>` to delete the remote ruleset.
 3. Confirm with a final `npm run plan -- --repo <owner>/<repo>` that the diff is empty.
 
-## Boundaries
+## Guardrails
 
 - The skill does not edit the runner code itself. It only invokes it.
 - The skill does not edit `Personal/.gitignore` or `personal.code-workspace`. Those are owned by the parent workspace.
