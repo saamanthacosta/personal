@@ -67,8 +67,8 @@ bloated or when the skill needs executable side effects.
 
 | Subfolder | Use when | Examples |
 | --- | --- | --- |
-| `references/` | Long-form reference docs, methodology notes, checklists, or schema prose that the body links to with relative paths | `task-workflow.md`, `BLOCKER-CHECKLIST.md`, `audit-checklist.md` |
-| `scripts/` | Deterministic executable helpers invoked by the body or external workflows | `validate-skill.mjs`, `phase-status.mjs`, `full-audit.mjs` |
+| `references/` | Long-form reference docs, methodology notes, checklists, or schema prose that the body links to with relative paths | `board-formats.md`, `audit-checklist.md` |
+| `scripts/` | Deterministic executable helpers invoked by the body or external workflows | `validate-skill.mjs`, `full-audit.mjs`, `render.mjs` |
 | `assets/` | Static data files the body or scripts read but do not execute — JSON catalogs, JSON schemas, eval fixtures | `patterns.json`, `evals.json`, `*.schema.json` |
 
 **Asset naming** (from `skill-creation-practices.md`):

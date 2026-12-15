@@ -62,9 +62,9 @@ test('emoji-stripped renderer still reads complete / running', () => {
 test('specialist_loaded appears in notes section', () => {
   const out = render([
     phaseStarted('apply', 1, 1),
-    { type: 'specialist_loaded', ts: BASE_TS, session: SESSION, skill: 'openspec-apply-change', reason: 'implementation phase' },
+    { type: 'specialist_loaded', ts: BASE_TS, session: SESSION, skill: 'execute-task', reason: 'implementation phase' },
   ]);
-  assert.match(out, /🧩 Specialist: openspec-apply-change/);
+  assert.match(out, /🧩 Specialist: execute-task/);
 });
 
 test('nested specialist step appears under its parent phase', () => {
@@ -77,8 +77,8 @@ test('nested specialist step appears under its parent phase', () => {
 
 test('loop_back event is rendered with text fallback', () => {
   const out = render([
-    { type: 'loop_back', ts: BASE_TS, session: SESSION, from_phase: 'apply', to_phase: 'propose', reason: 'design.md missing security section' },
+    { type: 'loop_back', ts: BASE_TS, session: SESSION, from_phase: 'validate', to_phase: 'execute', reason: 'acceptance criterion still failing' },
   ]);
   assert.match(out, /loop back/);
-  assert.match(out, /design\.md missing security section/);
+  assert.match(out, /acceptance criterion still failing/);
 });

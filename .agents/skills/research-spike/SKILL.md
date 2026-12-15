@@ -1,6 +1,6 @@
 ---
 name: research-spike
-description: Bounded "investigate X and report" mode for academic and technical questions. Produces a synthesis note (YAML frontmatter + fixed section template) plus a bibliography delta (BibTeX block + Obsidian wikilinks) in the user's vault. Different from `openspec-explore` because the deliverable is a note, not a change proposal. Use when the user has a research question to investigate and wants a structured write-up rather than a PR plan; explicit depth knob (`quick scan` / `deep read`); hand-off contract with `latex-paper-draft` via path.
+description: Use /research-spike to investigate a research question and produce a synthesis note + bibliography delta in the vault. Depth knob: "quick scan" or "deep read". Triggered by /research-spike.
 license: MIT
 compatibility: Local machine skill — runs inside the user's Obsidian vault; uses the OpenCode web fetch tool only on explicit per-source opt-in.
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 Bounded investigate-and-report mode. The user supplies a research question; the skill runs a short structured interview, optionally fetches a small number of sources, and writes a synthesis note to the user's Obsidian vault.
 
-This skill is a deliverable skill — it is not invoked by `create-task` as a workflow phase and produces no change proposal, design, task list, or PR.
+This skill is a deliverable skill — it is not a phase of the create → refine → execute → validate workflow and produces no task, code change, or PR.
 
 ## When to use
 
@@ -22,8 +22,8 @@ This skill is a deliverable skill — it is not invoked by `create-task` as a wo
 
 ## When NOT to use
 
-- The user wants a code change → use `create-task`.
-- The user wants to think through a design without producing an artifact → use `openspec-explore`.
+- The user wants a code change → use `create-task` to record it, then `execute-task` to implement it.
+- The user wants to think through a design without producing an artifact → stay in chat; do not force a note.
 - The user wants to draft a paper section directly → use `latex-paper-draft` (mestrado-uff) with the research-spike synthesis note as input.
 
 ## Inputs
@@ -164,19 +164,17 @@ When the user invokes `research-spike` directly:
 
 ### Nested
 
-When an orchestrator (not `create-task` — `research-spike` is not a `create-task` phase) loads this skill:
+When another skill loads this skill as bounded guidance:
 
 - Run the same phases.
 - Emit a `## Specialist Phase: research-spike — done` boundary with the note path and a one-paragraph summary.
-- Return control to the parent orchestrator.
+- Return control to the parent skill.
 
-`create-task` does not load `research-spike`. The two skills serve different scopes.
+The create → refine → execute → validate workflow does not load `research-spike`; the two serve different scopes.
 
 ## Companion references
 
 - `../skill-authoring/SKILL.md` — frontmatter and structural conventions this skill follows.
-- `../openspec-explore/SKILL.md` — the deliberately-distinct skill; use it when the user wants thinking-time, not a note.
-- `../openspec-vault-link/SKILL.md` — Obsidian vault integration patterns used here (wikilinks, frontmatter tags, MOC).
 - `BACKLOG.md` (Personal) — `[T1] Skill: research-spike (Personal)` is the originating backlog entry; composition contracts with `latex-paper-draft`, `bibtex-curate`, and `paper-citation-audit` are recorded there.
 
 ## Interdependencies
@@ -184,7 +182,3 @@ When an orchestrator (not `create-task` — `research-spike` is not a `create-ta
 | Skill | Nature | Coupling |
 | --- | --- | --- |
 | `skill-authoring` | references | by name (bare) |
-| `openspec-explore` | references | by name (bare) |
-| `openspec-vault-link` | references | by name (bare) |
-
-None — this skill is self-contained.

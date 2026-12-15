@@ -13,7 +13,6 @@ description: >
   over-engineering, bloat, boilerplate, or unnecessary dependencies. Do NOT
   use for non-coding requests (general knowledge, prose, translation,
   summaries, recipes).
-argument-hint: "[lite|full|ultra]"
 license: MIT
 ---
 
@@ -127,17 +126,13 @@ changed or session end.
 
 The shortest path to done is the right path.
 
-## As a phase
+## As a bounded check
 
-This skill is also invoked as a bounded phase by `create-task`, running
-between `explore` and `propose`. In that mode the ladder is applied to the
-*proposed approach* (not yet code), the output is a `## Lazy alignment`
-block in the `## Phase: ponytail — done` output, and the phase is the gate
-that keeps `propose` from drafting an unaligned design. The `propose` phase
-in turn writes the alignment into `proposal.md` as a `## Lazy alignment`
-section so the contract survives session boundaries. See
-`create-task/references/task-workflow.md` → `Phase: ponytail` for the phase
-mechanics.
+`refine-task` or `execute-task` can load this skill as a bounded check when a
+scope looks over-engineered. In that mode the ladder is applied to the
+*proposed approach* (not yet code), the output is a short `## Lazy alignment`
+block, and control returns to the parent phase. It is not a mandatory phase
+and never replaces validation or commit.
 
 ---
 
@@ -146,4 +141,5 @@ mechanics.
 | Skill | Nature | Coupling |
 | --- | --- | --- |
 | `make-interfaces-feel-better` | mentions | by name (bare) |
-| `create-task` | invokes | by name (bare) |
+| `refine-task` | referenced-by | by name (bare) |
+| `execute-task` | referenced-by | by name (bare) |

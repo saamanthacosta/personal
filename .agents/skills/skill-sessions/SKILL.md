@@ -1,6 +1,6 @@
 ---
 name: skill-sessions
-description: Emit structured chat timelines for skill runs and persist per-session reports under docs/skill-sessions/. Use when a `create-task` (or specialist skill) run needs to show live progress, source citations, and a final summary in chat, and to keep a durable history of what happened, which skills were loaded, and which sources were consulted.
+description: Use /skill-sessions to emit structured chat timelines for skill runs and persist per-session reports under docs/skill-sessions/. Triggered by "skill session", "session report", or /skill-sessions.
 license: MIT
 compatibility: Local machine skill — requires Node.js and the skill's scripts directory.
 metadata:
@@ -10,21 +10,21 @@ metadata:
 
 # skill-sessions
 
-Companion helper for `create-task` and any specialist skill. Produces:
+Companion helper for the create → refine → execute → validate task workflow and any specialist skill. Produces a chat timeline block at each phase boundary and a durable per-session markdown report under `docs/skill-sessions/`. Both surfaces consume the same JSONL event stream defined in `references/skill-session-schema.md` (and validated by `assets/skill-session-event.schema.json`), so chat and history cannot diverge.
 
-- A chat timeline block (status icons + text, no color dependency) at each phase boundary.
-- A durable per-session markdown report under `docs/skill-sessions/`.
-- A regenerated `docs/skill-sessions/INDEX.md` after every session.
+## Inputs
 
-Both surfaces consume the same JSONL event stream defined in `references/skill-session-schema.md` (and validated by `assets/skill-session-event.schema.json`), so chat and history cannot diverge.
+- `parent` (required): the orchestrator or specialist that owns the run (e.g. `create-task`, `execute-task`).
+- `scope` (required): the change name or task scope. Becomes the session-file slug.
+- `format` (optional): `chat` (timeline only), `report` (markdown only), or `both` (default).
 
-## When to load
+## 1. When to load
 
-- Inside `create-task/SKILL.md` "Phase output" boundaries (`preflight`, `explore`, `apply`, `verify`, `pre-commit-review`, `cve-report`, `archive`, `commit`, `push`, `pr`).
+- Inside the task workflow phase boundaries (`create`, `refine`, `execute`, `validate`, `commit`).
 - Inside any `## Specialist Phase: <name> — done` boundary.
-- Inside `openspec-apply-change/SKILL.md` per-task live progress lines.
+- Inside `execute-task/SKILL.md` per-task live progress lines.
 
-## Scripts
+## 2. Scripts
 
 | Script | Purpose |
 | --- | --- |
@@ -32,17 +32,17 @@ Both surfaces consume the same JSONL event stream defined in `references/skill-s
 | `scripts/render.mjs` | Render a JSONL event stream to the chat timeline block. |
 | `scripts/append-event.mjs` | Append an event to a session file and finalize frontmatter on session end. |
 
-## Conventions
+## 3. Conventions
 
 - Status icon set is fixed: `✅ complete`, `🔄 running`, `⏳ waiting`, `○ pending`, `❌ failed`, `↩️ loop-back`, `💡 source`, `📄 changed`. Each is paired with text so emoji stripping is safe.
 - Evidence entries larger than 1 KiB are truncated; full content is linked via source file path.
 - Session file naming: `docs/skill-sessions/<UTC-ISO-timestamp>-<change-or-scope>.md`.
 - Single canonical directory; never write session data anywhere else.
 
-## Boundaries
+## Guardrails
 
 - This skill provides a methodology and helpers. It does not own the orchestrator lifecycle.
-- A `create-task` run owns the JSONL stream; specialists append events but never start a new stream mid-run.
+- The parent task-workflow run owns the JSONL stream; specialists append events but never start a new stream mid-run.
 
 ## Tests
 

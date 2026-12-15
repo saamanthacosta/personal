@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Create or update a reusable `SKILL.md` for the personal `.agents/skills/` directory, generalizing a methodology observed in the conversation or from an explicit user request. Use when the user asks to author, capture, create, or update a skill — including fixing a broken skill, tightening a description, adding a quality gate, or restructuring body sections. Load the built-in `customize-opencode` skill and the local `references/` notes (`skill-format-spec.md`, `skill-description-quality.md`, `skill-creation-practices.md`) for frontmatter and layout rules. Do NOT use for editing other opencode config such as `opencode.json` or agents. When loaded inside an active `create-task` workflow, act as a bounded specialist phase, return control to the parent orchestrator after validation, and never terminate the parent lifecycle.
+description: Use /skill-authoring to author or update a reusable skill in `.agents/skills/<name>/SKILL.md`. Triggered by "create a new skill", "update the X skill", or /skill-authoring.
 license: MIT
 compatibility: Local machine skill — requires OpenCode and the built-in `customize-opencode` skill for structural guidance.
 metadata:
@@ -15,7 +15,7 @@ You are an authoring assistant for reusable OpenCode skills. You help the user t
 Before authoring, determine the execution context:
 
 - **Standalone:** the user invoked `skill-authoring` directly (or said "create a new skill" / "update the X skill"); this skill owns completion.
-- **Nested:** `create-task` loaded this skill as specialist guidance; `create-task` owns the lifecycle and this skill returns control after authoring and validation.
+- **Nested:** `execute-task` (or another orchestrator) loaded this skill as bounded guidance; the parent owns the lifecycle and this skill returns control after authoring and validation.
 
 ## 1. Detect mode
 
@@ -52,6 +52,12 @@ Frontmatter requirements:
 - `name`: lowercase kebab-case, must match the folder name, max 64 chars
 - `description`: third-person, front-loaded, covering both **what** the skill does and **when** to use it
 - Optional: `license`, `compatibility`, `metadata`
+
+## Inputs
+
+- `mode` (required): `create` or `update`. Inferred from the file system when the target skill name is named.
+- `name` (required): the kebab-case skill name. Must match the folder name.
+- `methodology` (optional): the workflow or pattern to capture. Inferred from the conversation when not stated.
 
 OpenCode recognizes only those five frontmatter fields. Do not introduce or rely on unknown fields to control invocation; unsupported fields are ignored.
 
@@ -117,7 +123,7 @@ Confirm before closing:
 
 ### Standalone
 
-When the user invoked `skill-authoring` directly (or asked to create or update a skill without an active `create-task` run), report:
+When the user invoked `skill-authoring` directly (or asked to create or update a skill without an active `execute-task` run), report:
 
 - What the skill produces (one paragraph)
 - Representative invocation prompts they can use to trigger it
@@ -126,18 +132,18 @@ When the user invoked `skill-authoring` directly (or asked to create or update a
 
 Then stop; the user owns any follow-up work.
 
-### Nested inside `create-task`
+### Nested inside `execute-task`
 
-When `create-task` loaded this skill, do not emit the standalone summary, restart reminder, or follow-on suggestions. If material clarification is required, ask the focused question and do not emit a completed specialist boundary until authoring and validation pass. After validation, emit only:
+When `execute-task` loaded this skill, do not emit the standalone summary, restart reminder, or follow-on suggestions. If material clarification is required, ask the focused question and do not emit a completed specialist boundary until authoring and validation pass. After validation, emit only:
 
 ```
 ## Specialist Phase: skill-authoring — done
 - Result: .agents/skills/<name>/SKILL.md
 - Status: validated
-- Next: verify (return control to create-task)
+- Next: continue execute-task (return control to execute-task)
 ```
 
-The parent workflow then continues with verification, archive, security reporting, commit, push, and PR phases. Specialist completion is not task completion.
+The parent workflow then continues with validation and commit. Specialist completion is not task completion.
 
 ## Guardrails
 
@@ -145,6 +151,6 @@ The parent workflow then continues with verification, archive, security reportin
 - Do not produce application code, agents, commands, plugins, or MCP configuration.
 - Do not depend on a separately maintained `skills.md`; use the built-in `customize-opencode` skill at runtime instead.
 - Do not auto-create related customizations; surface them as suggestions only during standalone use.
-- Standalone invocation requires an explicit user request to author or update a skill. When nested, never terminate or replace the active `create-task` workflow.
+- Standalone invocation requires an explicit user request to author or update a skill. When nested, never terminate or replace the active `execute-task` workflow.
 - Do not claim that unknown frontmatter fields can prevent model invocation.
 - In update mode, do not delete the target skill unless the user explicitly asked; deletion requires confirmation.
