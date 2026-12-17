@@ -40,6 +40,7 @@ Both formats share the same phase contract and the same description template. Th
 | `make-interfaces-feel-better` | Review UI for polish: typography, surfaces, motion, icons | `/make-interfaces-feel-better` |
 | `ponytail` | Force the laziest solution that actually works | "ponytail", "be lazy", "simplest solution" |
 | `pr-review-comments` | Post per-commit PR review comments anchored to SHA | "review this PR commit-by-commit" |
+| `recruiter-message` | Draft a recruiter reply or outreach from the CV and role context | "reply to this recruiter", "outreach for this role" |
 | `refine-task` | Re-check a task against current code and update its scope | "refine the task", "the task is stale" |
 | `research-spike` | Investigate a topic and produce a synthesis note | "investigate X", "research this topic" |
 | `skill-authoring` | Create or update a reusable SKILL.md | "create a skill", "author a new skill" |
@@ -98,6 +99,11 @@ Both formats share the same phase contract and the same description template. Th
 │   └── SKILL.md
 ├── pr-review-comments/
 │   └── SKILL.md
+├── recruiter-message/
+│   ├── SKILL.md
+│   └── references/
+│       ├── application-answers.md
+│       └── stated-answers.md
 ├── refine-task/
 │   └── SKILL.md
 ├── research-spike/
@@ -162,6 +168,12 @@ task workflow
 shared task-board adapter
   create-task/references/board-formats.md
     used by create-task, refine-task, execute-task, validate-task
+
+shared recruiter facts
+  recruiter-message/references/stated-answers.md
+    used by recruiter-message, job-form-filler (agent)
+  recruiter-message/references/application-answers.md
+    used by job-form-filler (agent)
 
 execute-task
   ├── building-components   (loads, bounded)
