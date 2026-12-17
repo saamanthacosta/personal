@@ -6,7 +6,6 @@ Workspace-level notes, conventions, and rules for the `Personal/` repository. Sk
 
 - `workspace.md` — rules for `personal.code-workspace` and how new git projects are added at the root.
 - `cve-reports/` — generated security scan reports and the trend dashboard.
-- `usergems-morning-digest/` — design doc, schema, and email preview for the UserGems interview take-home.
 - Skill-level docs and helper scripts (see `.agents/skills/README.md` for the library layout and naming rules):
   - `../.agents/skills/create-task/references/board-formats.md` — Plane and `TASKS.md` task-board adapter for the create → refine → execute → validate workflow
   - `../.agents/skills/create-pr/references/pr-style.md`
