@@ -74,7 +74,7 @@ I'm looking for a role where I can take complete ownership of the product lifecy
 
 ### pt-BR
 
-Not provided yet — leave pt-BR fields that ask this blank and ask Samantha.
+Busco uma função em que eu possa ter total responsabilidade sobre o ciclo de vida do produto, da descoberta até a entrega, e gerar valor real para os usuários.
 
 ## Job-change priorities
 
@@ -87,4 +87,4 @@ I prioritize work-life balance, real skill growth, and team/culture fit. I'm als
 
 ### pt-BR
 
-Not provided yet — leave pt-BR fields that ask this blank and ask Samantha.
+Priorizo equilíbrio entre vida pessoal e profissional, crescimento real de habilidades e fit com o time e a cultura. Também busco uma função em que eu possa ter total responsabilidade sobre o ciclo de vida do produto, da descoberta até a entrega, e gerar valor real para os usuários.
