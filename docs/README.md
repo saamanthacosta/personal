@@ -11,8 +11,8 @@ Workspace-level notes, conventions, and rules for the `Personal/` repository. Sk
   - `../.agents/skills/create-pr/references/pr-style.md`
   - `../.agents/skills/commit/references/commit-style.md`
   - `../.agents/skills/cve-scan/references/cve-methodology.md`
-  - `../.agents/skills/recruiter-message/references/stated-answers.md` — canonical availability, timezone, and compensation answers shared by the `recruiter-message` skill and the `job-form-filler` agent
-  - `../.agents/skills/recruiter-message/references/application-answers.md` — bilingual (en / pt-BR) letter of presentation, AI opinion, and experience story used by the `job-form-filler` agent
+  - `../.agents/skills/recruiter-message/references/stated-answers.md` — canonical personal details (preferred/legal name, DOB), availability, timezone, compensation, and logistics answers shared by the `recruiter-message` skill and the `job-form-filler` agent
+  - `../.agents/skills/recruiter-message/references/application-answers.md` — bilingual (en / pt-BR where available) letter of presentation, AI opinion, experience story, why-searching text, and job-change priorities used by the `job-form-filler` agent
 
 ## Conventions
 

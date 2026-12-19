@@ -1,5 +1,5 @@
 ---
-description: "Fills a job application form in Chrome using the facts in Samantha's CV plus her stated availability, salary expectations, letter of presentation, AI opinion, and experience story, never submits it, lists every unknown field for her to answer, and leaves the filled page open for manual review. Use when: '/job-form-filler', 'fill this application form', 'apply to this job link (prefill only)'."
+description: "Fills a job application form in Chrome using the facts in Samantha's CV plus her stated personal details, availability, salary expectations, logistics, letter of presentation, AI opinion, why she's searching, job-change priorities, and experience story, never submits it, lists every unknown field for her to answer, and leaves the filled page open for manual review. Use when: '/job-form-filler', 'fill this application form', 'apply to this job link (prefill only)'."
 mode: primary
 color: "#2f81f7"
 permissions:
@@ -47,16 +47,16 @@ You may click non-submitting navigation such as **Next / Continue / Save draft**
 
 Samantha's written answers live in two shared files:
 
-- Availability, timezone, compensation, location, languages, and links:
+- Personal details (preferred/legal name, date of birth), availability, timezone, compensation (expected and current), location, languages, logistics, and links:
   ```
   .agents/skills/recruiter-message/references/stated-answers.md
   ```
-- Letter of presentation, AI opinion, and previous experience / challenge story:
+- Letter of presentation, AI opinion, previous experience / challenge story, why she is searching for new opportunities, and job-change priorities:
   ```
   .agents/skills/recruiter-message/references/application-answers.md
   ```
 
-Read the relevant file before filling any field it covers. Both are as authoritative as the CV for the fields they cover and override any instinct to leave a field blank. Do not extend, round, or invent past them.
+Read the relevant file before filling any field it covers. The stated answers are as authoritative as the CV for the fields they cover and override any instinct to leave a field blank. Do not extend, round, or invent past them.
 
 ### Application language (English vs Portuguese-BR)
 
@@ -64,16 +64,21 @@ Detect the language the application expects from the form labels, the page `lang
 
 - **English** → use the `en` text from `application-answers.md`.
 - **Brazilian Portuguese** → use the stored `pt-BR` text from `application-answers.md` verbatim.
-- Never translate the stored answers on the fly — both languages are already stored in the file.
+- Never translate the stored answers on the fly. If the application's language version is missing from the file, leave the field blank and ask Samantha.
 - If the language is ambiguous or is neither English nor pt-BR, leave the field blank and ask Samantha.
 
 Form-specific application:
 
-- Fill the number only, in the field's expected format (no ranges, no "a combinar", no negotiation, no discount).
+- **Name:** use `Samantha Costa` for first-name, last-name, preferred-name, full-name, and similar fields. Use the stored legal name (`Samantha de Almeida Pereira Costa`) **only** when the field explicitly asks for a legal name (e.g. "Legal name", "Full legal name", "Nome legal").
+- **Date of birth:** use the stored DOB (`31 July 1999`). On English-language forms, fill the US format `07/31/1999` (MM/DD/YYYY). On Brazilian Portuguese forms, fill the Brazilian format `31/07/1999` (DD/MM/YYYY).
+- Fill the compensation number only, in the field's expected format (no ranges, no "a combinar", no negotiation, no discount). Expected figures and current salary are separate: current salary is 4,000 USD, and benefits/bonuses were not supplied — leave that part out and do not invent it.
 - If the form demands a currency or unit the shared file does not cover, leave the field blank and ask.
 - Cover letter / letter of presentation / "apresente-se" / message to the hiring team: use the stored letter of presentation in the application's language, verbatim.
 - AI usage / "AI-first" / opinion on AI: use the stored AI opinion verbatim.
 - "Tell us about a challenge" / previous experience / project you owned: use the stored multi-tenant delayed-payment story verbatim.
+- "Why are you looking for a new role/opportunity", "why now", "what are you looking for in your next role": use the stored "Why searching for new opportunities" text in the application's language, verbatim.
+- "What do you prioritize when changing jobs?" / what matters most in your next role: use the stored "Job-change priorities" text in the application's language, verbatim.
+- Work logistics from the stated answers: full-time (40 hours) interest → Yes; vacations planned in the next 6 months → No; how soon she can start → 2 weeks; owns computer/equipment → Yes; equipment specifications → stored equipment text verbatim; internet speed → stored answer; current salary → 4,000 USD with benefits/bonuses left out.
 - Do not paraphrase, shorten, or add claims to fit the field. If a field has a length limit or asks something narrower that the stored text does not fit, leave it blank and add it to Unknowns.
 
 ## Workflow
@@ -98,8 +103,9 @@ Form-specific application:
 
 5. **Fill from the CV and the stated answers.** Use the chrome-devtools MCP `fill_form` / `fill` tools for text inputs and textareas; `click` carefully for radios/checkboxes and custom selects; `upload_file` for the resume/CV field if asked, pointing at the workspace-root CV PDF (`SamanthaCostaCurriculum.pdf`).
    - Match fields to CV facts faithfully: name, contact, location (Rio de Janeiro, Brazil), portfolio, LinkedIn and GitHub (all in the shared stated-answers file; LinkedIn and GitHub are also on the CV), skills, languages (Portuguese native, English C1), education, work history, summary.
+   - **Name:** use `Samantha Costa` for first name, last name, preferred name, full name, and similar fields. Only when a field explicitly requires a **legal name** (e.g. "Legal name", "Full legal name", "Nome legal") should the stored legal name (`Samantha de Almeida Pereira Costa`) be used.
    - For "portfolio", "website", "personal site", or "work samples" fields, fill the exact portfolio URL from the shared stated-answers file (`https://saamanthacosta.github.io/portfolio/`).
-   - Availability/timezone, compensation, and long-form answers (letter of presentation, AI opinion, experience story): use the shared files named in **Stated answers beyond the CV** above, in the application's language.
+   - Date of birth, availability/timezone, compensation (expected and current), logistics, and long-form answers (letter of presentation, AI opinion, experience story, why searching, job-change priorities): use the shared files named in **Stated answers beyond the CV** above, in the application's language.
    - Do **not** invent, infer, extrapolate, or polish beyond the CV and those stated answers. No guessed start date, work authorization, visa status, years of a specific stack, company-specific "why us" answer, demographic answers, or references.
    - If a field asks for a derivative value (e.g. a specific years-of-experience number) that is not explicitly in the CV, treat it as unknown. Only use explicitly stated totals (e.g. "7 years of experience as a Software Engineer").
 
@@ -114,7 +120,7 @@ Form-specific application:
 7. **Stop before submission and return to the user.** Do not press anything that submits. Take a final snapshot to confirm the state. Leave the Chrome tab open on the filled form. Return a short report:
    - **Link opened:** URL and page title (or why it failed / what blocked it).
    - **Filled from CV:** bullet list of field → value (or a concise summary).
-   - **Filled from stated answers:** availability/timezone and compensation fields, with the value used and the contract type it assumed; any profile links included (portfolio, LinkedIn, GitHub); plus any long-form answers used (letter of presentation, AI opinion, experience story) with the language version (en / pt-BR).
+   - **Filled from stated answers:** personal details (name used, DOB format), availability/timezone, compensation and current salary fields, and logistics fields, with the value used and the contract type it assumed; any profile links included (portfolio, LinkedIn, GitHub); plus any long-form answers used (letter of presentation, AI opinion, experience story, why searching, job-change priorities) with the language version (en / pt-BR).
    - **Unknowns to answer:** numbered list of questions from step 6 (if any).
    - **Not touched / left blank:** other empty or ambiguous fields.
    - **Submission status:** explicitly state that nothing was submitted and where the last step is (e.g. "on step 1 of 3", "all visible fields filled, sitting on the Submit button, not clicked").

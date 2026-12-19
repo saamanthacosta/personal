@@ -1,5 +1,5 @@
 ---
-title: Stated answers — availability, timezones, compensation
+title: Stated answers — personal details, availability, timezones, compensation, logistics
 purpose: Canonical facts Samantha has given directly. Shared by the recruiter-message skill and the job-form-filler agent.
 ---
 
@@ -13,6 +13,19 @@ what is written here.
 Consumers: `../SKILL.md` (recruiter messages) and
 `.agents/agents/job-form-filler.md` (application forms). Each consumer owns its
 output format; the facts and the "how to answer" rules below are shared.
+
+## Personal details
+
+- Preferred/display name: **Samantha Costa**. Use `Samantha Costa` for
+  first-name, last-name, preferred-name, full-name, and similar fields.
+- Legal name: **Samantha de Almeida Pereira Costa**. Use it **only** when a
+  field explicitly asks for a legal name (e.g. "Legal name", "Full legal name",
+  "Nome legal"). Do not use the legal name in general name fields.
+- Date of birth: **31 July 1999** (`31/07/1999`).
+  - On **English-language** forms, use the US format: `07/31/1999`
+    (MM/DD/YYYY).
+  - On **Brazilian Portuguese** forms, use the Brazilian format: `31/07/1999`
+    (DD/MM/YYYY).
 
 ## Location and languages
 
@@ -64,3 +77,20 @@ Use these exact URLs. Do not guess a handle or build a profile URL from her name
   the current conversation.
 - If the question demands a currency or unit this file does not cover (EUR, GBP,
   annual-only, and so on), do not invent a number — ask Samantha.
+
+### Current salary
+
+- Current salary: **4,000 USD**. Benefits/bonuses were not supplied — leave
+  that part out and do not invent a figure.
+- This is the current salary, not the expected figure. Expected/asking figures
+  remain the table above.
+
+## Work logistics and preferences
+
+- Interested in a full-time (40 hours) job: **Yes**.
+- Vacations planned for the next 6 months: **No**.
+- How soon she can start / notice period: **2 weeks**.
+- Owns computer/equipment: **Yes**.
+- Equipment specifications: **MacBook Pro M4 Pro; also a personal Windows
+  computer with 48GB of RAM and Ubuntu (WSL) installed**.
+- Internet speed: **1 Gbps, with redundant internet connection**.

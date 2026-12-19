@@ -1,5 +1,5 @@
 ---
-title: Application answers — letter of presentation, AI opinion, experience story
+title: Application answers — letter of presentation, AI opinion, experience story, why searching, priorities
 purpose: Canonical long-form answers Samantha has given directly. Consumed by the job-form-filler agent.
 ---
 
@@ -7,8 +7,9 @@ purpose: Canonical long-form answers Samantha has given directly. Consumed by th
 
 These are Samantha's own words, given directly. Use the text for the
 application's language **verbatim** — do not translate on the fly, paraphrase,
-trim, or add claims. The English and Brazilian Portuguese versions are both
-stored below.
+trim, or add claims. Where both English and Brazilian Portuguese versions were
+provided, they are stored below; where a language version is missing, leave the
+field blank and ask Samantha.
 
 Language selection: match the language the application expects (form labels,
 page `lang`, job posting). English forms get the `en` text; Brazilian
@@ -61,3 +62,29 @@ Trabalhei em um projeto multi-tenant, no qual fiquei responsável por uma featur
 Não tínhamos nada semelhante a isso, então precisei projetar o schema do banco de dados para essa feature, integrar nosso backend com a API do Stripe, que era o serviço de pagamento usado no projeto, criar o endpoint e consumi-lo para exibir o banner em todas as páginas do usuário logado naquele tenant específico. Dependendo do tempo de atraso, bloqueávamos o acesso dos usuários daquele tenant a algumas páginas e, claro, no banner também exibíamos uma opção para o usuário atualizar o pagamento.
 
 Isso foi solicitado diretamente pelo CFO e pelo time de finanças, e eu precisei alinhar as dores deles e apresentar essa solução. Anteriormente, os tenants tinham uma média de 20 dias de atraso no pagamento e, depois dessa feature, notamos uma redução desse tempo em 80%. Isso não só reduziu a dor do time de finanças, mas também garantiu que os usuários daquele tenant fossem lembrados de que o pagamento estava atrasado.
+
+## Why searching for new opportunities
+
+Fields: why you are looking for a new role/opportunity, why now, what you are
+looking for in your next role.
+
+### en
+
+I'm looking for a role where I can take complete ownership of the product lifecycle, from discovery through delivery, and deliver real value to the users.
+
+### pt-BR
+
+Not provided yet — leave pt-BR fields that ask this blank and ask Samantha.
+
+## Job-change priorities
+
+Fields: "What do you prioritize when changing jobs?", what matters most in your
+next role.
+
+### en
+
+I prioritize work-life balance, real skill growth, and team/culture fit. I'm also looking for a role where I can take complete ownership of the product lifecycle, from discovery through delivery, and deliver real value to the users.
+
+### pt-BR
+
+Not provided yet — leave pt-BR fields that ask this blank and ask Samantha.
