@@ -154,3 +154,4 @@ The parent workflow then continues with validation and commit. Specialist comple
 - Standalone invocation requires an explicit user request to author or update a skill. When nested, never terminate or replace the active `execute-task` workflow.
 - Do not claim that unknown frontmatter fields can prevent model invocation.
 - In update mode, do not delete the target skill unless the user explicitly asked; deletion requires confirmation.
+- When writing or editing Markdown documents (including `SKILL.md`), keep each prose paragraph and list item on a single line; never hard-wrap mid-phrase. Break lines only for new blocks, list items, headings, tables, or code fences.

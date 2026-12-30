@@ -201,6 +201,7 @@ Do not paste the full files into chat unless the user asks. Do not append an uns
 - [ ] The two-minute introduction is 230–270 words; the longer pitch exceeds two minutes and meets the 4–5 minute default or the user's requested length; word counts/durations appear outside the pitches.
 - [ ] Sources and gaps list the CV details used, listing content used, assumptions, inaccessible sources, and unresolved gaps/missing facts.
 - [ ] Output is concise: no full CV repetition, no exhaustive question lists, no unsolicited detailed prep or mock interview, and no changes outside the target folder.
+- [ ] Markdown brief paragraphs and list items are single-line (no hard-wrapping mid-phrase; line breaks only for new blocks, list items, headings, tables, or code fences).
 
 ## Guardrails
 

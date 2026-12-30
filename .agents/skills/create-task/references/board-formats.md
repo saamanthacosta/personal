@@ -2,6 +2,10 @@
 
 Shared adapter for `create-task`, `refine-task`, `execute-task`, and `validate-task`. Load this file once at the start of a run. The phase skills own the workflow; this file owns the backend-specific mechanics so Plane and `TASKS.md` stay consistent.
 
+## Markdown writing conventions
+
+When writing task descriptions, docs, notes, or any Markdown content, keep each prose paragraph and each list item on a single line — never hard-wrap mid-phrase or mid-sentence for visual width. Only start a new line for a new paragraph (after a blank line), a new list item or sub-item, a heading, a table row, a horizontal rule, or a fenced code block. This applies to `TASKS.md`, Plane Markdown fields, docs under `docs/`, READMEs, ADRs, and generated notes.
+
 ## 1. Choose the backend
 
 | Signal | Backend |

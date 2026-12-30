@@ -142,6 +142,7 @@ The user is free to add, rename, or reorder sections after the skill finishes �
 - `quick scan` notes cover 5–10 sources; `deep read` notes cover 20–40 sources.
 - The "Recommended next step" is concrete (a section to draft, a person to ask, a paper to read) — never a vague "investigate further".
 - Fetched sources carry a `Source quality: unknown` note; the user audits before downstream use.
+- The note keeps each Markdown prose paragraph and list item on a single line; never hard-wrap mid-phrase (break lines only for new blocks, list items, headings, tables, or code fences).
 
 ## Guardrails
 
