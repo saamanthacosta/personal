@@ -31,6 +31,18 @@
     {
       "name": "flo-health-ihc-inspection",
       "path": "flo-health-ihc-inspection"
+    },
+    {
+      "name": "commonplace",
+      "path": "commonplace"
+    },
+    {
+      "name": "leitor-hsk",
+      "path": "leitor-hsk"
+    },
+    {
+      "name": "frontend-boilerplate",
+      "path": "frontend-boilerplate"
     }
   ],
   "settings": {
