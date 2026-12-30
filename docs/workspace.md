@@ -29,6 +29,14 @@ Why:
 
 4. Also add the folder to the root `.gitignore` so the root repo does not track its inner files.
 
+## Rule: Start frontend projects from the boilerplate
+
+Every new frontend project starts from `frontend-boilerplate/` (or the `/new-frontend` skill, which wraps it). It is the source of truth for the shared UI pattern: semantic color tokens, breakpoints, accessible `Base*` primitives, light/dark/system mode plus 24 color themes (blue, green, red, yellow, orange, pink, purple, black/grey × Soft/Classic/Bold), reusable theme controls/panel, and the theme/pattern/contrast checks. Do not bootstrap a frontend from an empty template or copy components out of individual product repos.
+
+- Run from the `Personal/` root: `node .agents/skills/new-frontend/scripts/scaffold.mjs <target-dir> --name <package-name>`
+- Keep `frontend-boilerplate/src/styles/theme.css`, `src/components/ui/`, and `scripts/check-*.mjs` aligned with improvements you want future projects to inherit.
+- New projects may retune token values and replace the showcase, but must keep the semantic-token, breakpoint, icon-registry, `Base*` composition, and light/dark color-theme rules passing `npm run check`.
+
 ## Current entries
 
 The current list of registered folders lives in `personal.code-workspace` next to this `docs/` folder. Keep that file in sync with whatever folders exist under `Personal/`.

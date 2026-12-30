@@ -38,6 +38,7 @@ Both formats share the same phase contract and the same description template. Th
 | `execute-task` | Implement a Plane or `TASKS.md` task and record execution notes | "execute the task", "implement the task" |
 | `fix-pr-review-comments` | Address per-commit PR review comments with fixup commits | "fix the review comments", "address PR feedback" |
 | `make-interfaces-feel-better` | Review UI for polish: typography, surfaces, motion, icons | `/make-interfaces-feel-better` |
+| `new-frontend` | Scaffold a new frontend from `frontend-boilerplate/` with the shared UI pattern (Base* primitives, 24 light/dark color themes) | `/new-frontend`, "new frontend project", "scaffold frontend" |
 | `ponytail` | Force the laziest solution that actually works | "ponytail", "be lazy", "simplest solution" |
 | `pr-review-comments` | Post per-commit PR review comments anchored to SHA | "review this PR commit-by-commit" |
 | `recruiter-message` | Draft a recruiter reply or outreach from the CV and role context | "reply to this recruiter", "outreach for this role" |
@@ -95,6 +96,10 @@ Both formats share the same phase contract and the same description template. Th
 │   ├── SKILL.md
 │   └── assets/
 │       └── openai.yaml
+├── new-frontend/
+│   ├── SKILL.md
+│   └── scripts/
+│       └── scaffold.mjs
 ├── ponytail/
 │   └── SKILL.md
 ├── pr-review-comments/
@@ -185,6 +190,9 @@ validate-task
 
 commit
   └── cve-scan              (invokes by path)
+
+new-frontend
+  └── building-components   (loads, bounded)
 
 create-pr
   └── commit                (mentions)
